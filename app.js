@@ -104,6 +104,8 @@ async function enableNotifications() {
 }
 
 $('city').onchange = $('when').onchange = render;
+// One-time setup is done, so the button shows only when the address ends with #push (e.g. for a new phone).
+$('notify').hidden = location.hash !== '#push';
 $('notify').onclick = () => enableNotifications().catch(e => $('setup').replaceChildren(el('p', 'ההפעלה נכשלה: ' + e.message)));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 load().catch(() => $('list').replaceChildren(el('p', 'לא הצלחתי לטעון את הנתונים. נסו לרענן.', 'msg')));
