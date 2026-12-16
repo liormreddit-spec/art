@@ -14,10 +14,12 @@ function el(tag, text, cls) {
 }
 
 // "new": opened in the last two weeks, or added by the daily run in the last week (not the first seed).
+const isNew = (x, seed) => Boolean((x.opens && days(x.opens) <= 0 && days(x.opens) >= -14) || (x.found > seed && days(x.found) >= -7));
+
 function status(x, seed) {
   if (x.opens && days(x.opens) > 0) return ['soon', 'נפתחת בקרוב'];
   if (x.closes && days(x.closes) <= 7) return ['ending', 'ננעלת בקרוב'];
-  if ((x.opens && days(x.opens) >= -14) || (x.found > seed && days(x.found) >= -7)) return ['new', 'חדש'];
+  if (isNew(x, seed)) return ['new', 'חדש'];
   return ['', ''];
 }
 
@@ -49,8 +51,14 @@ function card(x) {
 
 function render() {
   const city = $('city').value, when = $('when').value;
-  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!when || x.kind === when));
-  $('list').replaceChildren(...(shown.length ? shown.map(card) : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
+  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!when || (when === 'new' ? x.fresh : x.kind === when)));
+  // Default view: new exhibitions first, then everything else.
+  const fresh = when ? [] : shown.filter(x => x.fresh);
+  const rest = shown.filter(x => !fresh.includes(x));
+  const list = fresh.length
+    ? [el('h3', 'תערוכות חדשות', 'group'), ...fresh.map(card), el('h3', 'שאר התערוכות', 'group'), ...rest.map(card)]
+    : rest.map(card);
+  $('list').replaceChildren(...(list.length ? list : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
 }
 
 async function load() {
@@ -59,7 +67,7 @@ async function load() {
   venues = Object.fromEntries(src.venues.map(v => [v.id, v]));
   const seed = data.items.map(x => x.found).sort()[0];
   items = data.items.filter(x => !x.closes || days(x.closes) >= 0);
-  items.forEach(x => [x.kind, x.label] = status(x, seed));
+  items.forEach(x => { [x.kind, x.label] = status(x, seed); x.fresh = isNew(x, seed); });
   items.sort((a, b) => (b.opens || '').localeCompare(a.opens || ''));
   $('updated').textContent = 'עודכן: ' + fmt(data.updated) + ' · ' + items.length + ' תערוכות';
   [...new Set(items.map(x => venues[x.venue]?.city).filter(Boolean))].sort()
