@@ -116,7 +116,7 @@
     {"id":"kis","name":"גלריה כיס","city":"באר שבע","address":"ההסתדרות 39","hours":"","url":"https://www.facebook.com/events/1740870700408741/","social":true},
     {"id":"digital-art","name":"המרכז לאמנות דיגיטלית","city":"חולון","address":"האמוראים 4","hours":"","url":"https://cda.org.il/"},
     {"id":"umm-al-fahem","name":"המרכז לאמנות אום אל-פחם","city":"אום אל-פחם","address":"חיפה 20","hours":"","url":"https://ummelfahemgallery.com/"},
-    {"id":"negev-museum","name":"מוזיאון הנגב לאמנות","city":"באר שבע","address":"העצמאות 60","hours":"","url":"https://negev-museum.org.il/"},
+    {"id":"negev-museum","name":"מוזיאון הנגב לאמנות","city":"באר שבע","address":"העצמאות 60","hours":"ב׳, ג׳, ה׳ 10:00–14:00 · ד׳ 10:00–14:00, 16:00–19:00 · ו׳, שבת 10:00–14:00 · א׳ סגור","url":"https://negev-museum.org.il/"},
     {"id":"muza","name":"מוז״א, מוזיאון ארץ ישראל","city":"תל אביב","address":"חיים לבנון 2","hours":"","url":"https://www.eretzmuseum.org.il/"}
   ],
   "guides": ["https://www.erev-rav.com/israel-art-map"]
