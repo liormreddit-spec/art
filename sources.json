@@ -12,7 +12,7 @@
     {"id":"sommer","name":"זומר גלריה לאמנות","city":"תל אביב","address":"התנופה 6","hours":"ד׳–ה׳ 11:00–18:00 · ו׳, שבת 11:00–14:00 · ובתיאום","url":"https://sommergallery.com/"},
     {"id":"haifa","name":"מוזיאון חיפה לאמנות","city":"חיפה","hours":"","url":"https://www.hma.org.il/%D7%AA%D7%A2%D7%A8%D7%95%D7%9B%D7%95%D7%AA"},
     {"id":"herzliya","name":"מוזיאון הרצליה לאמנות עכשווית","city":"הרצליה","hours":"","url":"https://www.herzliyamuseum.co.il/תערוכות/","note":"בדצמבר 2026 האתר מודיע על סגירה זמנית"},
-    {"id":"israel-museum","name":"מוזיאון ישראל","city":"ירושלים","hours":"","url":"https://www.imj.org.il/","note":"האתר חוסם קריאה אוטומטית; להסתמך על ניוזלטר"},
+    {"id":"israel-museum","name":"מוזיאון ישראל","city":"ירושלים","hours":"","url":"https://www.imj.org.il/he/%D7%AA%D7%A2%D7%A8%D7%95%D7%9B%D7%95%D7%AA-%D7%A2%D7%9B%D7%A9%D7%99%D7%95","note":"נטען רק בדפדפן מלא, לא ב-page.sh"},
     {"id":"petach-tikva","name":"מוזיאון פתח תקווה לאמנות","city":"פתח תקווה","address":"ארלוזורוב 30","hours":"ב׳, ד׳, ו׳ 09:00–13:00 · ג׳, ה׳ 16:00–20:00 · שבת 09:00–14:00","url":"https://www.petachtikvamuseum.com/"},
     {"id":"ramat-gan","name":"מוזיאון רמת גן לאמנות ישראלית","city":"רמת גן","hours":"","url":"https://www.rgma.org.il/"},
     {"id":"ashdod","name":"מוזיאון אשדוד לאמנות","city":"אשדוד","hours":"","url":"https://www.ashdodartmuseum.org.il/"},
