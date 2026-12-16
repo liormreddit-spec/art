@@ -1,0 +1,101 @@
+const $ = id => document.getElementById(id);
+const DAY = 864e5;
+const today = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }));
+const days = iso => Math.round((new Date(iso) - today) / DAY);
+const fmt = iso => iso ? iso.split('-').reverse().join('.') : '';
+const web = url => /^https:\/\//.test(url || '') ? url : '';
+let items = [], venues = {};
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+// "new": opened in the last two weeks, or added by the daily run in the last week (not the first seed).
+function status(x, seed) {
+  if (x.opens && days(x.opens) > 0) return ['soon', 'נפתחת בקרוב'];
+  if (x.closes && days(x.closes) <= 7) return ['ending', 'ננעלת בקרוב'];
+  if ((x.opens && days(x.opens) >= -14) || (x.found > seed && days(x.found) >= -7)) return ['new', 'חדש'];
+  return ['', ''];
+}
+
+function card(x) {
+  const v = venues[x.venue] || { name: x.venue };
+  const a = el('article');
+  if (web(x.image)) {
+    const img = el('img');
+    img.src = x.image; img.alt = x.title; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+    img.onerror = () => img.remove();
+    a.append(img);
+  }
+  const b = el('div', '', 'body');
+  if (x.label) b.append(el('span', x.label, 'badge'));
+  b.append(el('h2', x.title), el('div', x.artists, 'artists'));
+  b.append(el('div', [v.name, v.city].filter(Boolean).join(' · ')));
+  b.append(el('div', 'פתיחה: ' + (fmt(x.opens) || 'לא פורסם') + (x.closes ? ' · נעילה: ' + fmt(x.closes) : ''), 'meta'));
+  b.append(el('div', 'שעות: ' + (v.hours || 'לא פורסמו, בדקו באתר'), 'meta'));
+  const where = x.note || v.address;
+  if (where) b.append(el('div', where, 'meta'));
+  if (web(x.url)) {
+    const link = el('a', 'לדף התערוכה');
+    link.href = x.url; link.target = '_blank'; link.rel = 'noopener';
+    b.append(link);
+  }
+  a.append(b);
+  return a;
+}
+
+function render() {
+  const city = $('city').value, when = $('when').value;
+  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!when || x.kind === when));
+  $('list').replaceChildren(...(shown.length ? shown.map(card) : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
+}
+
+async function load() {
+  const get = f => fetch(f, { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json(); });
+  const [data, src] = await Promise.all([get('exhibitions.json'), get('sources.json')]);
+  venues = Object.fromEntries(src.venues.map(v => [v.id, v]));
+  const seed = data.items.map(x => x.found).sort()[0];
+  items = data.items.filter(x => !x.closes || days(x.closes) >= 0);
+  items.forEach(x => [x.kind, x.label] = status(x, seed));
+  items.sort((a, b) => (b.opens || '').localeCompare(a.opens || ''));
+  $('updated').textContent = 'עודכן: ' + fmt(data.updated) + ' · ' + items.length + ' תערוכות';
+  [...new Set(items.map(x => venues[x.venue]?.city).filter(Boolean))].sort()
+    .forEach(c => $('city').append(new Option(c, c)));
+  render();
+}
+
+// Push setup: the phone creates its own keys; the user pastes the result once into a GitHub secret.
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+async function enableNotifications() {
+  const box = $('setup');
+  box.hidden = false;
+  const say = t => box.replaceChildren(el('p', t));
+  if (!('serviceWorker' in navigator) || !('PushManager' in window))
+    return say('הדפדפן לא תומך בהתראות. ב-iPhone: כפתור השיתוף, "הוסף למסך הבית", ואז לפתוח מהאייקון.');
+  if (await Notification.requestPermission() !== 'granted') return say('לא ניתנה הרשאה להתראות.');
+  const reg = await navigator.serviceWorker.ready;
+  let config = localStorage.getItem('push-config');
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub || !config) {
+    if (sub) await sub.unsubscribe();
+    const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    const publicRaw = await crypto.subtle.exportKey('raw', pair.publicKey);
+    const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publicRaw });
+    config = JSON.stringify({ publicKey: b64(publicRaw), privateKey: jwk.d, subscription: sub.toJSON() });
+    localStorage.setItem('push-config', config);
+  }
+  const area = el('textarea'); area.value = config; area.readOnly = true;
+  const copy = el('button', 'העתקה');
+  copy.onclick = () => navigator.clipboard.writeText(config).then(() => copy.textContent = 'הועתק');
+  box.replaceChildren(el('p', 'צעד אחד אחרון: העתיקו את הקוד ושמרו אותו ב-GitHub כסוד בשם PUSH_CONFIG. הקוד פרטי, אל תשלחו אותו לאף אחד.'), area, copy);
+}
+
+$('city').onchange = $('when').onchange = render;
+$('notify').onclick = () => enableNotifications().catch(e => $('setup').replaceChildren(el('p', 'ההפעלה נכשלה: ' + e.message)));
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+load().catch(() => $('list').replaceChildren(el('p', 'לא הצלחתי לטעון את הנתונים. נסו לרענן.', 'msg')));
