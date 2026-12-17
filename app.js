@@ -23,6 +23,14 @@ function status(x, seed) {
   return ['', ''];
 }
 
+// Two lines on the card; the longer text opens over it on mouse hover (or a tap on a phone).
+function description(x) {
+  const d = el('div', '', 'desc');
+  d.append(el('div', x.desc, 'short'));
+  if (x.more) { d.tabIndex = 0; d.append(el('div', x.more, 'more')); }
+  return d;
+}
+
 function card(x) {
   const v = venues[x.venue] || { name: x.venue };
   const a = el('article');
@@ -35,7 +43,7 @@ function card(x) {
   const b = el('div', '', 'body');
   if (x.label) b.append(el('span', x.label, 'badge'));
   b.append(el('h2', x.title), el('div', x.artists, 'artists'));
-  if (x.desc) b.append(el('div', x.desc, 'desc'));
+  if (x.desc) b.append(description(x));
   b.append(el('div', [v.name, v.city].filter(Boolean).join(' · ')));
   b.append(el('div', 'פתיחה: ' + (fmt(x.opens) || 'לא פורסם') + (x.closes ? ' · נעילה: ' + fmt(x.closes) : ''), 'meta'));
   b.append(el('div', 'שעות: ' + (v.hours || 'לא פורסמו, בדקו באתר'), 'meta'));
