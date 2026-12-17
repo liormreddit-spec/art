@@ -21,7 +21,6 @@
     {"id":"noga","name":"גלריה נגא","city":"תל אביב","hours":"","address":"אחד העם 60","url":"https://www.nogagallery.com/exhibition/"},
     {"id":"braverman","name":"גלריה ברוורמן","city":"תל אביב","hours":"ג׳–ה׳ 11:00–16:00 · ו׳ 11:00–14:00 (כדאי לוודא)","address":"אילת 33","url":"https://bravermangallery.com/"},
     {"id":"benyamini","name":"בית בנימיני","city":"תל אביב","hours":"ב׳–ה׳ 11:00–19:00 · א׳, ו׳ 10:00–14:00 · שבת 11:00–14:00","address":"העמל 17","url":"https://www.benyaminiceramics.org/"},
-    {"id":"artisthouse-tlv","name":"בית האמנים תל אביב","city":"תל אביב","hours":"","url":"https://artisthouse.co.il/"},
     {"id":"beita","name":"ביתא","city":"ירושלים","hours":"ב׳–ד׳ 10:00–17:00 · ה׳ 12:00–20:00","url":"https://beitajerusalem.com/en/exhibitions/"}
     ,    {"id":"parterre","name":"גלריה פרטר","city":"תל אביב","address":"פרישמן 37","hours":"ד׳, ה׳ 11:00–16:00 · ו׳, שבת 11:00–14:00","url":"https://www.parterreprojects.com/"},
     {"id":"kubia6","name":"גלריה קוביה 6","city":"תל אביב","address":"שביל המרץ 6","hours":"","url":"https://www.facebook.com/people/%D7%A7%D7%95%D7%91%D7%99%D7%94-6/61558404706213/","social":true},
