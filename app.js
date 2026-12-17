@@ -31,6 +31,12 @@ function description(x) {
   return d;
 }
 
+function row(label, value) {
+  const d = el('div');
+  d.append(el('strong', label), el('div', value));
+  return d;
+}
+
 function card(x) {
   const v = venues[x.venue] || { name: x.venue };
   const a = el('article');
@@ -46,9 +52,12 @@ function card(x) {
   if (x.desc) b.append(description(x));
   b.append(el('div', [v.name, v.city].filter(Boolean).join(' · ')));
   b.append(el('div', 'פתיחה: ' + (fmt(x.opens) || 'לא פורסם') + (x.closes ? ' · נעילה: ' + fmt(x.closes) : ''), 'meta'));
-  b.append(el('div', 'שעות: ' + (v.hours || 'לא פורסמו, בדקו באתר'), 'meta'));
-  const where = x.note || v.address;
-  if (where) b.append(el('div', where, 'meta'));
+  if (x.note) b.append(el('div', x.note, 'meta'));
+  // Opening hours and address: separate, labelled blocks.
+  const info = el('div', '', 'info');
+  info.append(row('שעות פתיחה', v.hours || 'לא פורסמו, בדקו באתר'));
+  if (v.address) info.append(row('כתובת', v.address));
+  b.append(info);
   if (web(x.url)) {
     const link = el('a', 'לדף התערוכה');
     link.href = x.url; link.target = '_blank'; link.rel = 'noopener';
