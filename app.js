@@ -23,11 +23,12 @@ function status(x, seed) {
   return ['', ''];
 }
 
-// Two lines on the card; the longer text opens over it on mouse hover (or a tap on a phone).
+// Two lines on the card; the longer text (or the full short one) opens over it on mouse hover (or a tap on a phone).
 function description(x) {
   const d = el('div', '', 'desc');
   d.append(el('div', x.desc, 'short'));
-  if (x.more) { d.tabIndex = 0; d.append(el('div', x.more, 'more')); }
+  d.tabIndex = 0;
+  d.append(el('div', x.more || x.desc, 'more'));
   return d;
 }
 
