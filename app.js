@@ -34,6 +34,7 @@ function description(x) {
 function row(label, value) {
   const d = el('div');
   d.append(el('strong', label), el('div', value));
+  d.lastChild.style.whiteSpace = 'pre-line';
   return d;
 }
 
@@ -55,7 +56,7 @@ function card(x) {
   if (x.note) b.append(el('div', x.note, 'meta'));
   // Opening hours and address: separate, labelled blocks.
   const info = el('div', '', 'info');
-  info.append(row('שעות פתיחה', v.hours || 'לא פורסמו, בדקו באתר'));
+  info.append(row('שעות פתיחה', v.hours ? v.hours.split(' · ').join('\n') : 'לא פורסמו, בדקו באתר'));
   if (v.address) info.append(row('כתובת', v.address));
   b.append(info);
   if (web(x.url)) {
