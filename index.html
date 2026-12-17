@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ee">
 <title>אז מה רואים השבוע? לוח תערוכות</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -15,10 +13,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
 header{padding:24px 16px 8px;max-width:1400px;margin:auto}
-h1{margin:0;font-size:34px;font-family:"Suez One","Frank Ruhl Libre",David,serif;font-weight:400}
-h1 span{display:inline-block;padding-bottom:14px;color:var(--accent);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10C60 3 130 2 205 5s70 3 92-1c-20 6-55 7-95 5C130 7 70 8 3 10z' fill='%23e0a030'/%3E%3C/svg%3E") bottom/100% 14px no-repeat}
-@supports((-webkit-background-clip:text) or (background-clip:text)){h1 b{font-weight:400;background:linear-gradient(270deg,#b4472e,#c2387a 45%,#3c5fb0);-webkit-background-clip:text;background-clip:text;color:transparent}}
-@media(prefers-color-scheme:dark){h1 b{filter:brightness(1.6)}}
+h1{margin:0}
+h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 70%;border-radius:16px}
+@media(max-width:700px){h1 img{aspect-ratio:5/4;object-position:48% 50%}}
 .sub{color:var(--soft);font-size:17px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
@@ -49,7 +46,7 @@ textarea{width:100%;height:110px;direction:ltr;font:12px monospace;border-radius
 </head>
 <body>
 <header>
-  <h1><span><b>אז מה רואים השבוע?</b> <b>לוח תערוכות</b></span></h1>
+  <h1><img src="header.jpg" width="2000" height="857" alt="אז מה רואים השבוע? לוח תערוכות"></h1>
   <div class="sub" id="updated"></div>
   <div class="bar">
     <select id="city" aria-label="עיר"><option value="">כל הערים</option></select>
