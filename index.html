@@ -14,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
 header{padding:24px 16px 8px;max-width:1400px;margin:auto}
 h1{margin:0}
-h1 img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:16px}
+h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 80%;border-radius:16px}
 @media(max-width:700px){h1 img{aspect-ratio:3/2}}
 .sub{color:var(--soft);font-size:17px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -47,7 +47,7 @@ textarea{width:100%;height:110px;direction:ltr;font:12px monospace;border-radius
 </head>
 <body>
 <header>
-  <h1><picture><source media="(max-width:700px)" srcset="header-mobile.jpg" width="2000" height="1333"><img src="header-wide.jpg" width="2000" height="500" alt="אז מה רואים השבוע? לוח תערוכות"></picture></h1>
+  <h1><picture><source media="(max-width:700px)" srcset="banner-mobile.jpg" width="2000" height="1333"><img src="banner-wide.jpg" width="2000" height="857" alt="אז מה רואים השבוע? לוח תערוכות"></picture></h1>
   <div class="sub" id="updated"></div>
   <div class="bar">
     <select id="city" aria-label="עיר"><option value="">כל הערים</option></select>
