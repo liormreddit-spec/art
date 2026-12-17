@@ -69,10 +69,10 @@ function card(x) {
 }
 
 function render() {
-  const city = $('city').value, when = $('when').value;
-  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!when || (when === 'new' ? x.fresh : x.kind === when)));
-  // Default view: new exhibitions first, then everything else.
-  const fresh = when ? [] : shown.filter(x => x.fresh);
+  const city = $('city').value, venue = $('venue').value, when = $('when').value;
+  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!venue || x.venue === venue) && (!when || (when === 'new' ? x.fresh : x.kind === when)));
+  // Default view: new exhibitions first, then everything else. A single place is one list.
+  const fresh = when || venue ? [] : shown.filter(x => x.fresh);
   const rest = shown.filter(x => !fresh.includes(x));
   const list = fresh.length
     ? [el('h3', 'תערוכות חדשות', 'group'), ...fresh.map(card), el('h3', 'שאר התערוכות', 'group'), ...rest.map(card)]
@@ -91,7 +91,20 @@ async function load() {
   $('updated').textContent = 'עודכן: ' + fmt(data.updated) + ' · ' + items.length + ' תערוכות';
   [...new Set(items.map(x => venues[x.venue]?.city).filter(Boolean))].sort()
     .forEach(c => $('city').append(new Option(c, c)));
+  fillVenues();
   render();
+}
+
+// Places that have exhibitions now, narrowed to the chosen city, with how many each shows.
+function fillVenues() {
+  const city = $('city').value, count = {};
+  items.forEach(x => { if (!city || venues[x.venue]?.city === city) count[x.venue] = (count[x.venue] || 0) + 1; });
+  const name = id => venues[id]?.name || id;
+  const chosen = $('venue').value;
+  $('venue').replaceChildren(new Option('כל המקומות', ''), ...Object.keys(count)
+    .sort((a, b) => name(a).localeCompare(name(b), 'he'))
+    .map(id => new Option(name(id) + ' (' + count[id] + ')', id)));
+  $('venue').value = count[chosen] ? chosen : '';
 }
 
 // Push setup: the phone creates its own keys; the user pastes the result once into a GitHub secret.
@@ -122,7 +135,8 @@ async function enableNotifications() {
   box.replaceChildren(el('p', 'צעד אחד אחרון: העתיקו את הקוד ושמרו אותו ב-GitHub כסוד בשם PUSH_CONFIG. הקוד פרטי, אל תשלחו אותו לאף אחד.'), area, copy);
 }
 
-$('city').onchange = $('when').onchange = render;
+$('city').onchange = () => { fillVenues(); render(); };
+$('venue').onchange = $('when').onchange = render;
 // One-time setup is done, so the button shows only when the address ends with #push (e.g. for a new phone).
 $('notify').hidden = location.hash !== '#push';
 $('notify').onclick = () => enableNotifications().catch(e => $('setup').replaceChildren(el('p', 'ההפעלה נכשלה: ' + e.message)));
