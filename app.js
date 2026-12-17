@@ -101,7 +101,7 @@ function fillVenues() {
   items.forEach(x => { if (!city || venues[x.venue]?.city === city) count[x.venue] = (count[x.venue] || 0) + 1; });
   const name = id => venues[id]?.name || id;
   const chosen = $('venue').value;
-  $('venue').replaceChildren(new Option('כל המקומות', ''), ...Object.keys(count)
+  $('venue').replaceChildren(new Option('כל המוזיאונים והגלריות', ''), ...Object.keys(count)
     .sort((a, b) => name(a).localeCompare(name(b), 'he'))
     .map(id => new Option(name(id) + ' (' + count[id] + ')', id)));
   $('venue').value = count[chosen] ? chosen : '';
