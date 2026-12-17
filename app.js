@@ -35,6 +35,7 @@ function card(x) {
   const b = el('div', '', 'body');
   if (x.label) b.append(el('span', x.label, 'badge'));
   b.append(el('h2', x.title), el('div', x.artists, 'artists'));
+  if (x.desc) b.append(el('div', x.desc, 'desc'));
   b.append(el('div', [v.name, v.city].filter(Boolean).join(' · ')));
   b.append(el('div', 'פתיחה: ' + (fmt(x.opens) || 'לא פורסם') + (x.closes ? ' · נעילה: ' + fmt(x.closes) : ''), 'meta'));
   b.append(el('div', 'שעות: ' + (v.hours || 'לא פורסמו, בדקו באתר'), 'meta'));
