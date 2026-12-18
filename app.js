@@ -98,9 +98,7 @@ async function load() {
   const rest = cities.filter(c => !top.includes(c)).sort((a, b) => a.localeCompare(b, 'he'));
   top.forEach(c => $('city').append(new Option(c, c)));
   if (top.length && rest.length) {
-    const line = new Option('┈┈┈┈┈┈┈┈┈┈┈┈', '');
-    line.disabled = true;
-    $('city').append(line);
+    $('city').append(document.createElement('hr'));
   }
   rest.forEach(c => $('city').append(new Option(c, c)));
   fillVenues();
