@@ -90,8 +90,19 @@ async function load() {
   items.forEach(x => { [x.kind, x.label] = status(x, seed); x.fresh = isNew(x, seed); });
   items.sort((a, b) => (b.opens || '').localeCompare(a.opens || ''));
   $('updated').textContent = 'עודכן: ' + fmt(data.updated) + ' · ' + items.length + ' תערוכות';
-  [...new Set(items.map(x => venues[x.venue]?.city).filter(Boolean))].sort()
-    .forEach(c => $('city').append(new Option(c, c)));
+  // Cities with the most museums and galleries first (3 or more, biggest first), a dashed line, then the rest A-B.
+  const perCity = {};
+  [...new Set(items.map(x => x.venue))].forEach(id => { const c = venues[id]?.city; if (c) perCity[c] = (perCity[c] || 0) + 1; });
+  const cities = Object.keys(perCity);
+  const top = cities.filter(c => perCity[c] >= 3).sort((a, b) => perCity[b] - perCity[a]);
+  const rest = cities.filter(c => !top.includes(c)).sort((a, b) => a.localeCompare(b, 'he'));
+  top.forEach(c => $('city').append(new Option(c, c)));
+  if (top.length && rest.length) {
+    const line = new Option('┈┈┈┈┈┈┈┈┈┈┈┈', '');
+    line.disabled = true;
+    $('city').append(line);
+  }
+  rest.forEach(c => $('city').append(new Option(c, c)));
   fillVenues();
   render();
 }
