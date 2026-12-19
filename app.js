@@ -29,7 +29,16 @@ function description(x) {
   d.append(el('div', x.desc, 'short'));
   d.tabIndex = 0;
   d.append(el('div', x.more || x.desc, 'more'));
+  if (x.more) d.dataset.more = '1';
   return d;
+}
+
+// A "+" shows on a description only when there is more to read (a longer text, or a cut-off short one).
+function markMore() {
+  document.querySelectorAll('.desc').forEach(d => {
+    const s = d.querySelector('.short');
+    d.classList.toggle('has-more', Boolean(d.dataset.more) || s.scrollHeight > s.clientHeight + 1);
+  });
 }
 
 function row(label, value) {
@@ -69,8 +78,10 @@ function card(x) {
   return a;
 }
 
+let when = '';
+
 function render() {
-  const city = $('city').value, venue = $('venue').value, when = $('when').value;
+  const city = $('city').value, venue = $('venue').value;
   const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!venue || x.venue === venue) && (!when || (when === 'new' ? x.fresh : x.kind === when)));
   // Default view: new exhibitions first, then everything else. A single place is one list.
   const fresh = when || venue ? [] : shown.filter(x => x.fresh);
@@ -79,6 +90,7 @@ function render() {
     ? [el('h3', 'תערוכות חדשות', 'group'), ...fresh.map(card), el('h3', 'שאר התערוכות', 'group'), ...rest.map(card)]
     : rest.map(card);
   $('list').replaceChildren(...(list.length ? list : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
+  markMore();
 }
 
 async function load() {
@@ -146,7 +158,16 @@ async function enableNotifications() {
 }
 
 $('city').onchange = () => { fillVenues(); render(); };
-$('venue').onchange = $('when').onchange = render;
+$('venue').onchange = render;
+// The "when" filter is a row of buttons; the pressed one is highlighted.
+$('when').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  when = b.dataset.v;
+  $('when').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+};
+window.addEventListener('resize', () => { clearTimeout(window.rz); window.rz = setTimeout(markMore, 150); });
 // One-time setup is done, so the button shows only when the address ends with #push (e.g. for a new phone).
 $('notify').hidden = location.hash !== '#push';
 $('notify').onclick = () => enableNotifications().catch(e => $('setup').replaceChildren(el('p', 'ההפעלה נכשלה: ' + e.message)));
